@@ -7,7 +7,7 @@ import iconSecurity from "../../assets/img/icon-security.png";
 
 export default function Home() {
     return (
-        <>
+        <main className="main">
             <Hero subtitles={["No fees.", "No minimum deposit.", "High interest rates."]} text="Open a savings account with Argent Bank today!" />
             <section className="features">
                 <h2 className="sr-only">Features</h2>
@@ -15,6 +15,6 @@ export default function Home() {
                 <FeatureItem title="More savings means higher rates" text="The more you save with us, the higher your interest rate will be!" icon={iconMoney} alt="Money Icon" />
                 <FeatureItem title="Security you can trust" text="We use top of the line encryption to make sure your data and money is always safe." icon={iconSecurity} alt="Security Icon" />
             </section>
-        </>
+        </main>
     );
 }
