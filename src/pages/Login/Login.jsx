@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../../features/auth/authSlice';
 import './Login.scss';
 
 export default function Login() {
   const dispatch = useDispatch();
-
+  const { error } = useSelector((state) => state.auth);
   // Ce que l'utilisateur tape, gardé par React (champs « contrôlés »)
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -51,6 +51,7 @@ export default function Login() {
             />
             <label htmlFor="remember-me">Remember me</label>
           </div>
+          {error && <p className="sign-in-error">{error}</p>}
           <button className="sign-in-button">Sign In</button>
         </form>
       </section>
