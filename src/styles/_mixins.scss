@@ -1,0 +1,13 @@
+@use "variables" as *;
+
+@mixin tablet {
+  @media (min-width: $breakpoint-m) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-l) {
+    @content;
+  }
+}
