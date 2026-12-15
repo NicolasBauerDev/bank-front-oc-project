@@ -1,0 +1,10 @@
+@use '../../styles/mixins' as *;
+
+.features {
+    display: flex;
+    flex-direction: column;
+
+    @include desktop {
+        flex-direction: row;
+    }
+}
