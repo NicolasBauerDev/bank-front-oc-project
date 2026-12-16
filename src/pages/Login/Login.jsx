@@ -12,7 +12,7 @@ export default function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
-  
+
   async function handleSubmit(event) {
     event.preventDefault(); // Empêche le rechargement de la page
     try {
