@@ -1,19 +1,26 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
 import { login } from '../../features/auth/authSlice';
 import './Login.scss';
 
 export default function Login() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { error } = useSelector((state) => state.auth);
   // Ce que l'utilisateur tape, gardé par React (champs « contrôlés »)
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
-
-  function handleSubmit(event) {
+  
+  async function handleSubmit(event) {
     event.preventDefault(); // Empêche le rechargement de la page
-    dispatch(login({ email: username, password }));
+    try {
+      await dispatch(login({ email: username, password })).unwrap();
+      navigate('/profile', { replace: true });
+    } catch {
+      // L'erreur est gérée par le slice, donc on ne fait rien ici
+    }
   }
 
   return (
