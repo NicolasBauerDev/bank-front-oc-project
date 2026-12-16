@@ -1,9 +1,16 @@
 import { Link, NavLink } from "react-router";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import logo from "../../assets/img/argentBankLogo.png";
+import { logoutUser } from "../../features/auth/authSlice";
 import "./Header.scss";
+
 export default function Header() {
   const token = useSelector((state) => state.auth.token);
+  const dispatch = useDispatch()
+
+  function handleLogout() {
+    dispatch(logoutUser())
+  }
 
   return (
     <header>
@@ -18,7 +25,7 @@ export default function Header() {
         </NavLink>
         <div>
           {token ? (
-            <Link className="nav-link main-nav-item" to="/">
+            <Link className="nav-link main-nav-item" to="/" onClick={handleLogout}>
               <i className="fa fa-sign-out"></i>
               Sign Out
             </Link>
