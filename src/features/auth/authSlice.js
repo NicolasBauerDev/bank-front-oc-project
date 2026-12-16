@@ -58,4 +58,14 @@ const authSlice = createSlice({
 })
 
 export const { logout } = authSlice.actions
+
+// Le thunk de déconnexion, écrit « à la main » : une fonction qui renvoie (dispatch) => { ... }.
+// Pas de createAsyncThunk ici : il n'y a pas d'appel API à attendre, donc pas de pending/fulfilled/rejected.
+// Vider les casiers du navigateur est un effet de bord : sa place est ici, pas dans le reducer logout.
+export const logoutUser = () => (dispatch) => {
+  localStorage.removeItem(TOKEN_KEY)
+  sessionStorage.removeItem(TOKEN_KEY)
+  dispatch(logout())
+}
+
 export default authSlice.reducer
