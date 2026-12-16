@@ -16,7 +16,7 @@ export default function Login() {
   async function handleSubmit(event) {
     event.preventDefault(); // Empêche le rechargement de la page
     try {
-      await dispatch(login({ email: username, password })).unwrap();
+      await dispatch(login({ email: username, password, rememberMe })).unwrap();
       navigate('/profile', { replace: true });
     } catch {
       // L'erreur est gérée par le slice, donc on ne fait rien ici
