@@ -1,5 +1,5 @@
-import "./Hero.scss";
-export default function Hero({ subtitles = [], text = "" }) {
+import './Hero.scss';
+export default function Hero({ subtitles = [], text = '' }) {
   return (
     <div className="hero">
       <section className="hero-content">
