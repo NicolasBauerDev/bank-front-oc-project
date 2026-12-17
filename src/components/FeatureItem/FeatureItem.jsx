@@ -1,6 +1,6 @@
 import './FeatureItem.scss';
 
-export default function FeatureItem({ title = "", text = "", icon = "", alt = "" }) {
+export default function FeatureItem({ title = '', text = '', icon = '', alt = '' }) {
   return (
     <div className="feature-item">
       <img src={icon} alt={alt} className="feature-icon" />

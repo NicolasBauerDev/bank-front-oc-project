@@ -6,7 +6,7 @@ async function loginUser(email, password) {
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ email, password })
+    body: JSON.stringify({ email, password }),
   });
 
   if (!response.ok) {
@@ -17,4 +17,3 @@ async function loginUser(email, password) {
 }
 
 export { loginUser };
-

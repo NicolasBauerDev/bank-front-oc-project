@@ -1,10 +1,8 @@
-import "./Footer.scss";
+import './Footer.scss';
 export default function Footer() {
   return (
     <footer className="footer">
-      <p className="footer-text">
-        Copyright {new Date().getFullYear()} Argent Bank
-      </p>
+      <p className="footer-text">Copyright {new Date().getFullYear()} Argent Bank</p>
     </footer>
   );
 }

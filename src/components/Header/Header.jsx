@@ -1,26 +1,22 @@
-import { Link, NavLink } from "react-router";
-import { useDispatch, useSelector } from "react-redux";
-import logo from "../../assets/img/argentBankLogo.png";
-import { logoutUser } from "../../features/auth/authSlice";
-import "./Header.scss";
+import { Link, NavLink } from 'react-router';
+import { useDispatch, useSelector } from 'react-redux';
+import logo from '../../assets/img/argentBankLogo.png';
+import { logoutUser } from '../../features/auth/authSlice';
+import './Header.scss';
 
 export default function Header() {
   const token = useSelector((state) => state.auth.token);
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   function handleLogout() {
-    dispatch(logoutUser())
+    dispatch(logoutUser());
   }
 
   return (
     <header>
       <nav className="main-nav">
         <NavLink className="nav-link main-nav-logo" to="/">
-          <img
-            className="main-nav-logo-image"
-            src={logo}
-            alt="Argent Bank Logo"
-          />
+          <img className="main-nav-logo-image" src={logo} alt="Argent Bank Logo" />
           <h1 className="sr-only">Argent Bank</h1>
         </NavLink>
         <div>

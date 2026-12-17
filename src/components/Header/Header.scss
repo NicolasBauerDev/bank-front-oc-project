@@ -1,4 +1,4 @@
-@use "../../styles/variables.scss" as *;
+@use '../../styles/variables.scss' as *;
 
 .main-nav {
   display: flex;
@@ -29,7 +29,7 @@
     }
 
     .fa {
-      margin-right: .5rem;
+      margin-right: 0.5rem;
     }
   }
 }
