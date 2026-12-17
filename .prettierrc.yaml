@@ -1,0 +1,18 @@
+# Config Prettier du projet, au style Airbnb : https://github.com/airbnb/javascript
+# Ce fichier est lu en YAML : une option par ligne, sous la forme « option: valeur ».
+# Seules printWidth et singleQuote changent un réglage par défaut de Prettier 3.
+# Les autres sont écrites pour que le fichier se lise comme la liste des règles Airbnb.
+# Les numéros renvoient aux sections du guide Airbnb.
+
+printWidth: 100 # 19.13 : 100 caractères max par ligne
+tabWidth: 2 # 19.1 : indentation de 2 espaces
+useTabs: false # 19.1 : des espaces, pas des tabulations
+semi: true # 21.1 : point-virgule toujours
+singleQuote: true # 6.1 : guillemets simples pour les chaînes
+jsxSingleQuote: false # guide React : guillemets doubles dans les attributs JSX
+quoteProps: as-needed # 3.6 : guillemets sur une clé d'objet seulement si besoin
+trailingComma: all # 20.2 : virgule finale, arguments de fonction compris
+bracketSpacing: true # 19.12 : espaces dans les accolades { a }
+bracketSameLine: false # guide React : le > d'une balise sur plusieurs lignes va sur sa propre ligne
+arrowParens: always # 8.4 : parenthèses autour des paramètres d'une fonction fléchée
+endOfLine: lf # fins de ligne Unix
