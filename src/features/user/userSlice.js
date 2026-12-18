@@ -36,10 +36,12 @@ const userSlice = createSlice({
         state.status = 'loading';
         state.error = null;
       })
+      // La fiche arrive : on la range, et on efface l'erreur d'un rejected arrivé en retard
       .addCase(fetchProfile.fulfilled, (state, action) => {
         state.status = 'succeeded';
         state.firstName = action.payload.firstName;
         state.lastName = action.payload.lastName;
+        state.error = null;
       })
       // payload n'existe qu'avec rejectWithValue (pas après un abort, par exemple)
       .addCase(fetchProfile.rejected, (state, action) => {
