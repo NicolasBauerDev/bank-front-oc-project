@@ -15,6 +15,12 @@ export default function Header() {
   useEffect(() => {
     if (!token) return;
     const promise = dispatch(fetchProfile());
+    // Si l'API refuse le token (401), déconnecter le client avec logoutUser
+    promise.unwrap().catch((error) => {
+      if (error.status === 401) {
+        dispatch(logoutUser());
+      }
+    });
     return () => {
       // Au Sign Out, on ignore la réponse si elle n'est pas encore arrivée
       promise.abort();
