@@ -16,4 +16,24 @@ async function loginUser(email, password) {
   return data.body.token;
 }
 
-export { loginUser };
+// Demande à l'API le profil de l'utilisateur connecté.
+/* En cas de succès, renvoie data.body : { email, firstName, lastName, id, createdAt, updatedAt }
+    En cas d'erreur, renvoie une exception avec un message et un status HTTP (401 ou 500) */
+async function getUserProfile(token) {
+  const response = await fetch(`${API_URL}/user/profile`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  if (!response.ok) {
+    const error = new Error('Failed to fetch user profile');
+    error.status = response.status;
+    throw error;
+  }
+  const data = await response.json();
+  return data.body;
+}
+
+export { loginUser, getUserProfile };
