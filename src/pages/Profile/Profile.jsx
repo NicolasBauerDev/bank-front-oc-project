@@ -1,23 +1,10 @@
-import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchProfile } from '../../features/user/userSlice';
+import { useSelector } from 'react-redux';
 import './Profile.scss';
 
-// La page profil : elle demande la fiche du client à l'API, puis affiche son nom.
+// La page profil : elle affiche le nom du client, que le Header a déjà demandé à l'API.
 // Les comptes et le bouton Edit Name arriveront dans des marches suivantes.
 export default function Profile() {
-  const dispatch = useDispatch();
   const { firstName, lastName } = useSelector((state) => state.user);
-
-  // Quand la page s'affiche, demander la fiche du client avec fetchProfile
-  useEffect(() => {
-    const promise = dispatch(fetchProfile());
-
-    return () => {
-      // Quand la page disparaît, on ignore la réponse si elle n'est pas encore arrivée
-      promise.abort();
-    };
-  }, [dispatch]);
 
   return (
     <main className="main bg-dark">
